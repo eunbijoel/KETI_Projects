@@ -1,0 +1,6 @@
+[submodule "AI Agent Skill Library/upstream/HWPX-CLAUDE-SKILL"]
+	path = AI Agent Skill Library/upstream/HWPX-CLAUDE-SKILL
+	url = https://github.com/Steven-A3/HWPX-CLAUDE-SKILL.git
+[submodule "AI Agent Skill Library/upstream/architecture-diagram-skill"]
+	path = AI Agent Skill Library/upstream/architecture-diagram-skill
+	url = https://github.com/konraddzbik/architecture-diagram-skill.git
