@@ -1,0 +1,13 @@
+# Local agent link leftovers / generated artifacts
+*.hwpx
+architecture.html
+architecture.md
+__pycache__/
+.pytest_cache/
+.DS_Store
+
+# Never commit secrets
+.env
+.env.*
+*.pem
+credentials.json

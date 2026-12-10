@@ -1,0 +1,104 @@
+# KETI Center — AI Agent Skill Library catalog
+# status: unverified | verified | reference-only
+# source_type: upstream-submodule | center | external-reference
+
+schema_version: 1
+library:
+  name: AI Agent Skill Library
+  owner: KETI
+  path: AI Agent Skill Library
+  updated: "2026-12-10"
+  notes: >
+    Initial bootstrap. Upstream scripts were inspected for paths/dependencies only;
+    they were not executed during library setup.
+
+skills:
+  - id: hwpx
+    name: HWPX Document Generator
+    function: >
+      한글(HWPX) 공공·업무 보고서 스타일 문서 생성/수정.
+      JSON 설정 기반 본문·표·붙임 섹션 생성.
+    source_type: upstream-submodule
+    origin_url: https://github.com/Steven-A3/HWPX-CLAUDE-SKILL
+    origin_commit: a5b7685b52f29e7ea12c12f11a1d9a6d435d66eb
+    license: GPL-3.0
+    version: "0.11.0"
+    status: unverified
+    skill_md_path: upstream/HWPX-CLAUDE-SKILL/SKILL.md
+    install_path: upstream/HWPX-CLAUDE-SKILL
+    how_to_run: >
+      python upstream/HWPX-CLAUDE-SKILL/scripts/generate_hwpx.py
+      --output <out.hwpx> --config <config.json>
+      (검토 완료 후에만 실행)
+    dependencies:
+      runtime:
+        - "Python >= 3.9"
+      packages: []
+      notes: README 기준 외부 pip 의존성 없음(표준 라이브러리만).
+    attribution: >
+      Copyright and license terms remain with upstream (GPL-3.0).
+      See upstream/HWPX-CLAUDE-SKILL/LICENSE and CITATION.cff.
+    review:
+      skill_md_located: true
+      scripts_executed: false
+      last_reviewed: "2026-12-10"
+
+  - id: architecture-diagram
+    name: Interactive Architecture Diagram
+    function: >
+      클릭형·애니메이션 시스템 아키텍처 다이어그램을
+      단일 HTML(+ companion Markdown)로 생성.
+    source_type: upstream-submodule
+    origin_url: https://github.com/konraddzbik/architecture-diagram-skill
+    origin_commit: 7ae6a5e00331ac847f9488d1ad6af43fd5b179c8
+    license: MIT
+    version: "1.7.0"
+    status: unverified
+    skill_md_path: upstream/architecture-diagram-skill/skills/architecture-diagram/SKILL.md
+    install_path: upstream/architecture-diagram-skill/skills/architecture-diagram
+    how_to_run: >
+      Agent loads SKILL.md and builds from assets/template.html.
+      Optional helpers (do not run before review):
+      node references/spec.js … ; node mcp/server.js
+    dependencies:
+      runtime:
+        - "Node.js (helper/MCP scripts; MCP documented as Node >= 18)"
+      packages: []
+      notes: >
+        README 기준 npm install 불필요. screenshot.js는 headless Chrome 사용 가능.
+        생성 HTML은 선택적으로 Google Fonts를 요청할 수 있음.
+    attribution: >
+      Copyright (c) 2026 Konrad Dzbik — MIT License.
+      See upstream/architecture-diagram-skill/LICENSE.
+    review:
+      skill_md_located: true
+      scripts_executed: false
+      last_reviewed: "2026-12-10"
+
+  - id: anthropic-pptx
+    name: Anthropic Official PPTX Skill
+    function: >
+      PowerPoint(.pptx/.potx) 생성·편집·분석용 Anthropic 공식 스킬.
+      이 라이브러리에는 소스 복사/서브모듈을 두지 않고 참조만 등록.
+    source_type: external-reference
+    origin_url: https://github.com/anthropics/skills/tree/main/skills/pptx
+    skill_md_url: https://github.com/anthropics/skills/blob/main/skills/pptx/SKILL.md
+    api_docs_url: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/quickstart
+    license: See upstream LICENSE.txt in anthropics/skills (do not redistribute here)
+    version: latest
+    status: reference-only
+    skill_md_path: null
+    install_path: null
+    how_to_run: >
+      Use Anthropic-managed skill via Claude product/API
+      (container.skills skill_id=pptx) or follow the official repository locally
+      under your own compliance review. Not vendored in this library.
+    dependencies:
+      runtime: []
+      packages: []
+      notes: 재배포 정책에 따라 본 저장소에 포함하지 않음.
+    attribution: Anthropic — see official skills repository notices.
+    review:
+      skill_md_located: false
+      scripts_executed: false
+      last_reviewed: "2026-12-10"
