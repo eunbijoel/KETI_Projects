@@ -1,0 +1,29 @@
+{
+  "title": "샘플 업무 보고",
+  "subtitle": "공개 예제 (기밀 없음)",
+  "date": "2026.12.10.",
+  "department": "예시부서",
+  "include_cover": false,
+  "sections": [
+    {
+      "type": "body",
+      "title_bar": "추진 현황",
+      "content": [
+        { "type": "heading", "text": "주요 항목" },
+        { "type": "bullet", "text": "Agent Skill Library 초기 구조 구축" },
+        { "type": "dash", "text": "upstream 서브모듈 연동" },
+        { "type": "star", "text": "catalog.yaml에 검증 상태 기록" },
+        {
+          "type": "table",
+          "caption": "구성 요약",
+          "headers": ["구분", "내용"],
+          "rows": [
+            ["upstream", "외부 공개 스킬"],
+            ["skills", "센터 자체 스킬"]
+          ]
+        },
+        { "type": "note", "text": "이 JSON은 예제입니다. 생성 스크립트는 검토 후 실행하세요." }
+      ]
+    }
+  ]
+}
