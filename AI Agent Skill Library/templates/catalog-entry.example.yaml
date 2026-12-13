@@ -1,0 +1,21 @@
+# Copy into ../catalog.yaml under skills:
+- id: my-skill-name
+  name: Human Readable Name
+  function: One-line capability summary
+  source_type: center # or upstream-submodule | external-reference
+  origin_url: https://example.invalid/optional
+  license: TBD
+  version: "0.1.0"
+  status: unverified
+  skill_md_path: skills/my-skill-name/SKILL.md
+  install_path: skills/my-skill-name
+  how_to_run: Describe agent invocation or CLI entrypoint
+  dependencies:
+    runtime: []
+    packages: []
+    notes: ""
+  attribution: KETI center skill
+  review:
+    skill_md_located: true
+    scripts_executed: false
+    last_reviewed: "YYYY-MM-DD"
